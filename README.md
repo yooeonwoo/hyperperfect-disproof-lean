@@ -1,6 +1,6 @@
 # Disproof of the 2-Hyperperfect Characterization in Lean 4
 
-A complete, sorry-free, self-contained Lean 4 / Mathlib formalization of `HyperperfectNumber.two_hyperperfect_characterization` from `google-deepmind/formal-conjectures`, certifying Alexander Violette's (June 2026, [OEIS A007593](https://oeis.org/A007593)) four-prime-factor $2$-hyperperfect counterexample:
+A complete, sorry-free, self-contained Lean 4 / Mathlib formalization of `HyperperfectNumber.two_hyperperfect_characterization` from `google-deepmind/formal-conjectures`. The compared `Challenge` declaration asserts the negation below; the internal proof constructs and certifies Alexander Violette's (June 29, 2026, [OEIS A007593](https://oeis.org/A007593) comment) four-prime-factor $2$-hyperperfect counterexample witness:
 
 $$N = 3^{16} \cdot 129140227 \cdot 256572153302107 \cdot 225205396855537107298933866373.$$
 

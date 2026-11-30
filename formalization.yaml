@@ -2,15 +2,17 @@
 version: "v0.4"
 
 project:
-  name: "Disproof of the 2-Hyperperfect Characterization (Violette 2026 Counterexample) in Lean 4"
+  name: "Disproof of the 2-Hyperperfect Characterization in Lean 4"
   description: >-
     A complete, sorry-free, self-contained Lean 4 / Mathlib formalization disproving the
-    characterization of 2-hyperperfect numbers as 3^m (3^(m+1) - 2) with 3^(m+1) - 2 prime,
-    by certifying Alexander Violette's (June 2026, OEIS A007593) four-prime-factor 62-digit
-    counterexample N = 3^16 * 129140227 * 256572153302107 * 225205396855537107298933866373
-    via kernel-checked Pocklington primality certificates without native_decide. Matches
-    HyperperfectNumber.two_hyperperfect_characterization from google-deepmind/formal-conjectures
-    verbatim.
+    conjectured characterization that every 2-hyperperfect number has the form
+    3^m (3^(m+1) - 2) with 3^(m+1) - 2 prime. The compared Challenge declaration
+    HyperperfectNumber.two_hyperperfect_characterization matches
+    google-deepmind/formal-conjectures verbatim and asserts this negation (not ∀ n, ...);
+    the internal proof constructs and certifies Alexander Violette's (June 29, 2026,
+    OEIS A007593 comment) four-prime-factor 62-digit counterexample
+    N = 3^16 * 129140227 * 256572153302107 * 225205396855537107298933866373 via
+    kernel-checked Pocklington primality certificates without native_decide.
   authors:
     - name: "Eonwoo Yoo"
       github: "yooeonwoo"
@@ -24,21 +26,25 @@ classification:
   msc2020: ["11A25", "11Y11"]
 
 sources:
-  - title: "OEIS Sequence A007593: 2-hyperperfect numbers"
+  - title: "OEIS Sequence A007593: 2-hyperperfect numbers: n = 2*(sigma(n) - n - 1) + 1"
     authors:
-      - "Alexander Violette"
+      - "N. J. A. Sloane"
+      - "David W. Wilson"
     id: "url:https://oeis.org/A007593"
     type: "web-page"
     location: "https://oeis.org/A007593"
     relationship: "formalizes"
     note: >-
-      Records Alexander Violette's (June 2026) four-prime-factor 2-hyperperfect number
-      N = 3^16 * 129140227 * 256572153302107 * 225205396855537107298933866373, which is not of
-      the form 3^m (3^(m+1) - 2) with 3^(m+1) - 2 prime. This Lean 4 formalization certifies the
-      primality of all three large prime factors via self-contained Pocklington tests with
-      explicit binary square-and-multiply chains checked directly by the Lean kernel (without
-      native_decide), proves IsHyperperfect 2 N via multiplicativity of sigma_1, and excludes
-      N = 3^m q by unique prime divisibility.
+      In a June 29, 2026 comment on OEIS A007593 (authored by N. J. A. Sloane and
+      David W. Wilson), Alexander Violette reported the four-prime-factor 2-hyperperfect
+      number N = 3^16 * 129140227 * 256572153302107 * 225205396855537107298933866373 as the
+      first known term not of the form 3^m (3^(m+1) - 2). This Lean 4 formalization uses N as
+      an internal proof witness for the compared negation
+      HyperperfectNumber.two_hyperperfect_characterization: it certifies the primality of all
+      three large prime factors via self-contained Pocklington tests with explicit binary
+      square-and-multiply chains checked directly by the Lean kernel (without native_decide),
+      proves IsHyperperfect 2 N via multiplicativity of sigma_1, and excludes N = 3^m q by
+      unique prime divisibility.
     license: "unknown"
     author_endorsement: "not-contacted"
   - title: "Unsolved Problems in Number Theory (3rd ed.)"
