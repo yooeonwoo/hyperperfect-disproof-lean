@@ -1,133 +1,108 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-version: "v0.4"
-
+version: v0.4
 project:
-  name: "Disproof of the 2-Hyperperfect Characterization in Lean 4"
-  description: >-
-    A complete, sorry-free, self-contained Lean 4 / Mathlib formalization disproving the
-    conjectured characterization that every 2-hyperperfect number has the form
-    3^m (3^(m+1) - 2) with 3^(m+1) - 2 prime. The compared Challenge declaration
-    HyperperfectNumber.two_hyperperfect_characterization matches
-    google-deepmind/formal-conjectures verbatim and asserts this negation (not ∀ n, ...);
-    the internal proof constructs and certifies Alexander Violette's (June 29, 2026,
-    OEIS A007593 comment) four-prime-factor 62-digit counterexample
-    N = 3^16 * 129140227 * 256572153302107 * 225205396855537107298933866373 via
+  name: Disproof of the 2-Hyperperfect Characterization in Lean 4
+  description: A complete, sorry-free, self-contained Lean 4 / Mathlib formalization disproving the conjectured
+    characterization that every 2-hyperperfect number has the form 3^m (3^(m+1) - 2) with 3^(m+1) - 2
+    prime. The compared Challenge declaration HyperperfectNumber.two_hyperperfect_characterization matches
+    google-deepmind/formal-conjectures verbatim and asserts this negation (not ∀ n, ...); the internal
+    proof constructs and certifies Alexander Violette's (June 29, 2026, OEIS A007593 comment) four-prime-factor
+    62-digit counterexample N = 3^16 * 129140227 * 256572153302107 * 225205396855537107298933866373 via
     kernel-checked Pocklington primality certificates without native_decide.
   authors:
-    - name: "Eonwoo Yoo"
-      github: "yooeonwoo"
-  license: "Apache-2.0"
+  - Eonwoo Yoo (yooeonwoo)
+  license: Apache-2.0
   responsible_maintainers:
-    - name: "Eonwoo Yoo"
-      github: "yooeonwoo"
-
+  - Eonwoo Yoo (yooeonwoo)
 classification:
-  arxiv: ["math.NT"]
-  msc2020: ["11A25", "11Y11"]
-
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11A25
+  - 11Y11
 sources:
-  - title: "OEIS Sequence A007593: 2-hyperperfect numbers: n = 2*(sigma(n) - n - 1) + 1"
-    authors:
-      - "N. J. A. Sloane"
-      - "David W. Wilson"
-    id: "url:https://oeis.org/A007593"
-    type: "web-page"
-    location: "https://oeis.org/A007593"
-    relationship: "formalizes"
-    note: >-
-      In a June 29, 2026 comment on OEIS A007593 (authored by N. J. A. Sloane and
-      David W. Wilson), Alexander Violette reported the four-prime-factor 2-hyperperfect
-      number N = 3^16 * 129140227 * 256572153302107 * 225205396855537107298933866373 as the
-      first known term not of the form 3^m (3^(m+1) - 2). This Lean 4 formalization uses N as
-      an internal proof witness for the compared negation
-      HyperperfectNumber.two_hyperperfect_characterization: it certifies the primality of all
-      three large prime factors via self-contained Pocklington tests with explicit binary
-      square-and-multiply chains checked directly by the Lean kernel (without native_decide),
-      proves IsHyperperfect 2 N via multiplicativity of sigma_1, and excludes N = 3^m q by
-      unique prime divisibility.
-    license: "unknown"
-    author_endorsement: "not-contacted"
-  - title: "Unsolved Problems in Number Theory (3rd ed.)"
-    authors:
-      - "Richard K. Guy"
-    id: "isbn:9780387208602"
-    type: "book"
-    location: "https://link.springer.com/book/10.1007/978-0-387-26677-0"
-    relationship: "motivating-problem"
-    note: >-
-      Springer (2004), Section B2, pp. 74-75, introducing Minoli and Bear's (1975)
-      k-hyperperfect numbers and open questions on their structure.
-    license: "unknown"
-    author_endorsement: "not-contacted"
-
+- title: 'OEIS Sequence A007593: 2-hyperperfect numbers: n = 2*(sigma(n) - n - 1) + 1'
+  authors:
+  - N. J. A. Sloane
+  - David W. Wilson
+  id: url:https://oeis.org/A007593
+  type: web-page
+  location: https://oeis.org/A007593
+  relationship: formalizes
+  note: 'In a June 29, 2026 comment on OEIS A007593 (authored by N. J. A. Sloane and David W. Wilson),
+    Alexander Violette reported the four-prime-factor 2-hyperperfect number N = 3^16 * 129140227 * 256572153302107
+    * 225205396855537107298933866373 as the first known term not of the form 3^m (3^(m+1) - 2). This Lean
+    4 formalization uses N as an internal proof witness for the compared negation HyperperfectNumber.two_hyperperfect_characterization:
+    it certifies the primality of all three large prime factors via self-contained Pocklington tests with
+    explicit binary square-and-multiply chains checked directly by the Lean kernel (without native_decide),
+    proves IsHyperperfect 2 N via multiplicativity of sigma_1, and excludes N = 3^m q by unique prime
+    divisibility.'
+  license: unknown
+  author_endorsement: not-contacted
+- title: Unsolved Problems in Number Theory (3rd ed.)
+  authors:
+  - Richard K. Guy
+  id: isbn:9780387208602
+  type: book
+  location: https://link.springer.com/book/10.1007/978-0-387-26677-0
+  relationship: background
+  note: Springer (2004), Section B2, pp. 74-75, introducing Minoli and Bear's (1975) k-hyperperfect numbers
+    and open questions on their structure.
+  license: unknown
+  author_endorsement: not-contacted
 related_formalizations:
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/Wikipedia/HyperperfectNumber.lean"
-    relationship: "builds-on"
-    note: >-
-      The definition HyperperfectNumber.IsHyperperfect and theorem declaration
-      HyperperfectNumber.two_hyperperfect_characterization match
-      google-deepmind/formal-conjectures commit f606af160664c5a10952e9a957b100a1cd45bbeb
-      verbatim.
-
+- id: https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/Wikipedia/HyperperfectNumber.lean
+  relationship: builds-on
+  note: The definition HyperperfectNumber.IsHyperperfect and theorem declaration HyperperfectNumber.two_hyperperfect_characterization
+    match google-deepmind/formal-conjectures commit f606af160664c5a10952e9a957b100a1cd45bbeb verbatim.
 status:
-  scope: >-
-    Proves HyperperfectNumber.two_hyperperfect_characterization unconditionally without sorry,
-    native_decide, or custom axioms.
+  scope: Proves HyperperfectNumber.two_hyperperfect_characterization unconditionally without sorry, native_decide,
+    or custom axioms.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
-
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
 automation:
   methods:
-    - method: "agent"
-      models: ["gemini-4-neon"]
-      framework: "AI-assisted Lean 4 formalization"
-      tool_setup: >-
-        Single-phase Lean 4 formalization under human direction: Gemini 4 Neon formalized the
-        491-line self-contained Pocklington certification and 2-hyperperfect verification from
-        scratch; coordination, originality audit, Lean 4.35.0-rc2 packaging, and independent
-        verification by Eonwoo Yoo with Gemini 4 Neon.
-      cost:
-        wall_time: "completed on 2026-11-29"
-        spend_usd: "subscription-based"
-        hardware: "Apple Silicon Mac and GitHub Actions"
-      prompting_notes: >-
-        Human maintainer supplied the upstream Formal Conjectures statement, directed the use
-        of kernel-fast Pocklington chains down to small primes without native_decide, enforced
-        strict originality and standard-axiom constraints, and ran independent kernel and
-        comparator verification.
-  spend_usd: "subscription-based"
-  notes: >-
-    Developed with AI assistance under human direction and verified mechanically by Lean 4,
-    leanchecker, and Palomar Comparator (Lean, NanoDa, and con-ron).
-
+  - method: agent
+    models:
+    - gemini-4-neon
+    framework: AI-assisted Lean 4 formalization
+    tool_setup: 'Single-phase Lean 4 formalization under human direction: Gemini 4 Neon formalized the
+      491-line self-contained Pocklington certification and 2-hyperperfect verification from scratch;
+      coordination, originality audit, Lean 4.35.0-rc2 packaging, and independent verification by Eonwoo
+      Yoo with Gemini 4 Neon.'
+    cost:
+      wall_time: completed on 2026-11-29
+      spend_usd: subscription-based
+      hardware: Apple Silicon Mac and GitHub Actions
+    prompting_notes: Human maintainer supplied the upstream Formal Conjectures statement, directed the
+      use of kernel-fast Pocklington chains down to small primes without native_decide, enforced strict
+      originality and standard-axiom constraints, and ran independent kernel and comparator verification.
+  spend_usd: subscription-based
+  notes: Developed with AI assistance under human direction and verified mechanically by Lean 4, leanchecker,
+    and Palomar Comparator (Lean, NanoDa, and con-ron).
 fidelity:
-  divergences: >-
-    HyperperfectNumber.IsHyperperfect and HyperperfectNumber.two_hyperperfect_characterization
-    match google-deepmind/formal-conjectures commit f606af160664c5a10952e9a957b100a1cd45bbeb
-    verbatim in namespace and type. No hypotheses were added, strengthened, or weakened.
-
+  divergences: HyperperfectNumber.IsHyperperfect and HyperperfectNumber.two_hyperperfect_characterization
+    match google-deepmind/formal-conjectures commit f606af160664c5a10952e9a957b100a1cd45bbeb verbatim
+    in namespace and type. No hypotheses were added, strengthened, or weakened.
 review:
-  status: "self-assessed"
+  status: self-assessed
   reviewers:
-    - "Eonwoo Yoo (statement fidelity audit, packaging, and mechanical verification)"
-  notes: >-
-    Self-assessed by the submitting maintainer and verified mechanically with Lean 4 kernel
-    checks, leanchecker, standard-axiom audit, and Palomar Comparator (Lean, NanoDa, and
-    con-ron). No independent human domain-expert mathematical referee has reviewed the proof.
-
+  - Eonwoo Yoo (statement fidelity audit, originality audit, packaging, and mechanical verification)
+  notes: Self-assessed by the submitting maintainer and verified mechanically with Lean 4 kernel checks,
+    leanchecker, standard-axiom audit, and Palomar Comparator (Lean, NanoDa, and con-ron). No independent
+    human domain-expert mathematical referee has reviewed the proof.
 alignment:
-  namespace: "HyperperfectNumber"
+  namespace: HyperperfectNumber
   statements:
-    - source: "A. Violette (June 2026, OEIS A007593) / FormalConjectures Wikipedia/HyperperfectNumber.lean"
-      lean: "HyperperfectNumber.two_hyperperfect_characterization"
-      module: "Solution"
-      status: "proved"
-      note: >-
-        Exact type signature and declaration name of
-        HyperperfectNumber.two_hyperperfect_characterization; proved using only
-        [propext, Classical.choice, Quot.sound].
-
-acknowledgements: >-
-  Built on Lean 4, Mathlib, the PalomarTemplate starter repository, and statement definitions
+  - source: A. Violette (June 2026, OEIS A007593) / FormalConjectures Wikipedia/HyperperfectNumber.lean
+    lean: HyperperfectNumber.two_hyperperfect_characterization
+    module: Solution
+    status: proved
+    note: Exact type signature and declaration name of HyperperfectNumber.two_hyperperfect_characterization;
+      proved using only [propext, Classical.choice, Quot.sound].
+acknowledgements: Built on Lean 4, Mathlib, the PalomarTemplate starter repository, and statement definitions
   from Google DeepMind's Formal Conjectures repository (Apache-2.0).
